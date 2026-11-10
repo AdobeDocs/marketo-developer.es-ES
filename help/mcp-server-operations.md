@@ -21,9 +21,9 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 1cdb28422994b772a0fa430e213facaf26817952
+source-git-commit: 3e6e6ecbd10bb38c347bae82bc5acba7cda40f79
 workflow-type: tm+mt
-source-wordcount: '259'
+source-wordcount: '257'
 ht-degree: 0%
 ---
 
@@ -52,10 +52,10 @@ Para conexiones que usan credenciales de cliente [!DNL Marketo], no se admiten l
 * Herramientas de notificación push
 * Mensaje en la aplicación y herramientas de programa en la aplicación
 * Programando campañas inteligentes con `schedule_smart_campaign`
-* Herramientas de administración de usuarios y de servicio masivo
+* Herramientas de administración de usuarios
 
 La operación `schedule_campaign` es compatible con conexiones de credenciales de cliente.
 
 Las operaciones disponibles dependen de los permisos de usuario de la API, las características activadas para la instancia de [!DNL Marketo] y cualquier restricción en el cliente de MCP. Algunas operaciones que cambian o eliminan datos requieren confirmación y acceso adicional. La compatibilidad con una categoría no implica acceso a todos los extremos REST.
 
-Para obtener instrucciones de conexión y mensajes de ejemplo, consulte la página [Servidor MCP](mcp-server.md#available-operations). Para obtener información sobre cómo se administran los datos con [!DNL Marketo] IA y el servidor MCP [!DNL Marketo Engage], consulte la página [Información de datos](https://experienceleague.adobe.com/es/docs/marketo/using/product-docs/marketo-ai/data-information).
+Para obtener instrucciones de conexión y mensajes de ejemplo, consulte la página [Servidor MCP](mcp-server.md#available-operations). Para obtener información sobre cómo se administran los datos con [!DNL Marketo] IA y el servidor MCP [!DNL Marketo Engage], consulte la página [Información de datos](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information).
