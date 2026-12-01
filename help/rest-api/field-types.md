@@ -27,24 +27,24 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
+source-git-commit: bff6d0849a64e77586d23687e70b085d829d2557
 workflow-type: tm+mt
-source-wordcount: '473'
-ht-degree: 6%
+source-wordcount: '463'
+ht-degree: 7%
 ---
 # Tipos de campo
 
-En la tabla siguiente se describen los tipos de campo disponibles en Marketo. Para obtener más información, vea el [glosario de tipo de campo personalizado](https://experienceleague.adobe.com/es/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary) y [Límites de campo de Marketo por tipo de campo](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613).
+En la tabla siguiente se describen los tipos de campo disponibles en Marketo. Para obtener más información, vea el [glosario de tipo de campo personalizado](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/administration/field-management/custom-field-type-glossary) y [Límites de campo de Marketo por tipo de campo](https://nation.marketo.com/t5/knowledgebase/marketo-field-limits-by-field-type/ta-p/251613).
 
 | Tipo de campo | Descripción | Ejemplo |
 | --- | --- | --- |
-| Fecha y hora | Se utiliza para introducir una fecha y una hora. Sigue el [formato W3C](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). La práctica recomendada es incluir el desplazamiento de la zona horaria. Fecha de finalización más horas y minutos: AAAA-MM-DDThh:mm:ssTZD donde TZD es &quot;+hh:mm&quot; o &quot;-hh:mm&quot; Nota: Algunas API de recursos devuelven &quot;Z+0000&quot; como TZD para `updatedAt` y `createdAt`. | 2010-05-07T15:41:32-05:00 |
-| Correo electrónico | Campo de cadena que acepta direcciones de correo electrónico | <example@example.com> |
+| Fecha y hora | Se utiliza para introducir una fecha y una hora. Sigue el [formato W3C](https://www.w3.org/TR/NOTE-datetime) (ISO 8601). La práctica recomendada es incluir el desplazamiento de la zona horaria. Fecha de finalización más horas y minutos: `YYYY-MM-DDThh:mm:ssTZD` donde TZD es `+hh:mm` o `-hh:mm` Nota: Algunas API de recursos devuelven &quot;Z+0000&quot; como TZD para `updatedAt` y `createdAt`. | 2010-05-07T15:41:32-05:00 |
+| Correo electrónico | Campo de cadena que acepta direcciones de correo electrónico | `<example@example.com>` |
 | Flotante | Un campo numérico que contiene números reales y puede utilizar un decimal. | 10,4 |
 | Entero | Números enteros | 10 |
-| Fórmula | Campos cuyos valores se generan manipulando los datos de otros campos presentes en un registro de posibles clientes. No se exportan y no se pueden utilizar en campañas inteligentes. | Ver este [artículo](https://experienceleague.adobe.com/es/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
+| Fórmula | Campos cuyos valores se generan manipulando los datos de otros campos presentes en un registro de posibles clientes. No se exportan y no se pueden utilizar en campañas inteligentes. | Ver este [artículo](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/administration/field-management/create-and-use-a-concatenated-string-formula-field) |
 | Porcentaje | Un porcentaje expresado como un entero | 30 |
-| URL | Campo de texto que restringe la entrada a direcciones URL, incluido el protocolo de la dirección URL. | <http://example.com/> |
+| URL | Campo de texto que restringe la entrada a direcciones URL, incluido el protocolo de la dirección URL. | `<http://example.com/>` |
 | Teléfono | Número de teléfono | 111-111-1111 |
 | Área de texto | Texto más largo. | Admite hasta 30 000 bytes. Los caracteres ASCII estándar utilizan 1 byte por carácter (lo que permite hasta 30.000 caracteres). Los caracteres Unicode pueden utilizar hasta 4 bytes por carácter (lo que reduce el número de caracteres permitidos a menos de 30 000). |
 | Cadena | Texto más corto | Texto de hasta 255 caracteres |
@@ -57,4 +57,7 @@ En la tabla siguiente se describen los tipos de campo disponibles en Marketo. Pa
 Los valores Date y DateTime deben estar comprendidos entre `1000-01-01` y `9999-12-31`.
 El intervalo DateTime inclusivo es de `1000-01-01T00:00:00` a `9999-12-31T23:59:59`, después de la conversión a América/Chicago. Los valores de fecha no se convierten a zona horaria.
 
-En las escrituras directas del servicio de objetos, se omiten los valores Date y DateTime con forma ISO fuera de este intervalo. Las actualizaciones conservan el valor existente y las creaciones utilizan el valor predeterminado normal. Otros valores mal formados conservan su control actual. Al enviar `null` explícito, se establece únicamente ese atributo a SQL `NULL` y no se elimina el registro. Para las escrituras de MktSync, los valores Date y DateTime fuera del intervalo se envían como explícitos `null`.
+En las escrituras directas del servicio de objetos, se omiten los valores `Date` y `DateTime` con forma ISO fuera de este intervalo.
+Las actualizaciones conservan el valor existente y las creaciones utilizan el predeterminado.
+Otros valores mal formados conservan su control actual. Al enviar `null` explícito, se establece únicamente ese atributo a SQL `NULL` y no se elimina el registro.
+Para las escrituras de MktSync, los valores `Date` y `DateTime` fuera del intervalo se envían como explícitos `null`.
