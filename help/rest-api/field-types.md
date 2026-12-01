@@ -27,10 +27,10 @@ role_v2:
 topic_v2:
   - id: eddd9b14-83bd-4ff4-9072-54a4a484abb7
     internal-label: Administration
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
 workflow-type: tm+mt
-source-wordcount: '371'
-ht-degree: 8%
+source-wordcount: '473'
+ht-degree: 6%
 ---
 # Tipos de campo
 
@@ -53,3 +53,8 @@ En la tabla siguiente se describen los tipos de campo disponibles en Marketo. Pa
 | Moneda | Campo flotante que representa el tipo de divisa predeterminado seleccionado para la suscripción a Marketo | 10,40 |
 | Fecha | Se utiliza para la fecha. Sigue el formato W3C. | 2010-05-07 |
 | Referencia | Campo de cadena que contiene una clave para otro registro (una clave externa). | Compañía del contacto |
+
+Los valores Date y DateTime deben estar comprendidos entre `1000-01-01` y `9999-12-31`.
+El intervalo DateTime inclusivo es de `1000-01-01T00:00:00` a `9999-12-31T23:59:59`, después de la conversión a América/Chicago. Los valores de fecha no se convierten a zona horaria.
+
+En las escrituras directas del servicio de objetos, se omiten los valores Date y DateTime con forma ISO fuera de este intervalo. Las actualizaciones conservan el valor existente y las creaciones utilizan el valor predeterminado normal. Otros valores mal formados conservan su control actual. Al enviar `null` explícito, se establece únicamente ese atributo a SQL `NULL` y no se elimina el registro. Para las escrituras de MktSync, los valores Date y DateTime fuera del intervalo se envían como explícitos `null`.

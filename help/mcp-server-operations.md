@@ -21,7 +21,7 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 3e6e6ecbd10bb38c347bae82bc5acba7cda40f79
+source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
 workflow-type: tm+mt
 source-wordcount: '257'
 ht-degree: 0%
@@ -30,8 +30,6 @@ ht-degree: 0%
 # [!DNL Marketo Engage] operaciones de MCP
 
 El servidor MCP [!DNL Marketo Engage] admite 182 operaciones en la administración de recursos, los datos de posibles clientes y la automatización de campañas.
-
-
 
 ## Operaciones compatibles
 
