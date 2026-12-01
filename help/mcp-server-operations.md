@@ -21,7 +21,7 @@ role_v2:
 topic_v2:
   - id: bbbea26f-9621-49eb-9ab8-e06fb3bbce8c
     internal-label: Artificial intelligence
-source-git-commit: 3e6e6ecbd10bb38c347bae82bc5acba7cda40f79
+source-git-commit: 8987917abd2a56b0a10101667a69c195f813c6e5
 workflow-type: tm+mt
 source-wordcount: '257'
 ht-degree: 0%
@@ -30,8 +30,6 @@ ht-degree: 0%
 # [!DNL Marketo Engage] operaciones de MCP
 
 El servidor MCP [!DNL Marketo Engage] admite 182 operaciones en la administración de recursos, los datos de posibles clientes y la automatización de campañas.
-
-
 
 ## Operaciones compatibles
 
@@ -58,4 +56,4 @@ La operación `schedule_campaign` es compatible con conexiones de credenciales d
 
 Las operaciones disponibles dependen de los permisos de usuario de la API, las características activadas para la instancia de [!DNL Marketo] y cualquier restricción en el cliente de MCP. Algunas operaciones que cambian o eliminan datos requieren confirmación y acceso adicional. La compatibilidad con una categoría no implica acceso a todos los extremos REST.
 
-Para obtener instrucciones de conexión y mensajes de ejemplo, consulte la página [Servidor MCP](mcp-server.md#available-operations). Para obtener información sobre cómo se administran los datos con [!DNL Marketo] IA y el servidor MCP [!DNL Marketo Engage], consulte la página [Información de datos](https://experienceleague.adobe.com/es/docs/marketo/using/product-docs/marketo-ai/data-information).
+Para obtener instrucciones de conexión y mensajes de ejemplo, consulte la página [Servidor MCP](mcp-server.md#available-operations). Para obtener información sobre cómo se administran los datos con [!DNL Marketo] IA y el servidor MCP [!DNL Marketo Engage], consulte la página [Información de datos](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information).
