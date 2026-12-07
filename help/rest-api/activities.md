@@ -21,9 +21,9 @@ role_v2:
 topic_v2:
   - id: a004cc84-67b9-4a33-a3a7-8ec7273ef4dc
     internal-label: Metadata
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
 workflow-type: tm+mt
-source-wordcount: '1740'
+source-wordcount: '1738'
 ht-degree: 0%
 ---
 # Actividades
@@ -373,7 +373,7 @@ Cada tipo de actividad personalizada requiere un nombre para mostrar, un nombre 
 
 - **Nombre del filtro:** Proporcione un nombre único, legible en lenguaje natural, en el pasado, en tercera persona, como &quot;Ha asistido a un evento&quot;. Los socios de LaunchPoint deben incluir el nombre de su empresa, como &quot;Seminario web al que asistió: empresa Acme&quot;.
 
-- **Atributo principal:** Seleccione el campo más significativo para el tipo de actividad. Para una actividad &quot;Evento al que ha asistido&quot;, este campo es el nombre del evento. El atributo principal aparece de forma predeterminada como un parámetro en cada déclencheur o filtro para el tipo de actividad. Su valor también aparece en el registro de actividad de una persona sin que sea necesario profundizar en la actividad.
+- **Atributo principal:** Select es el campo más significativo para el tipo de actividad. Para una actividad &quot;Evento al que ha asistido&quot;, este campo es el nombre del evento. El atributo principal aparece de forma predeterminada como un parámetro en cada déclencheur o filtro para el tipo de actividad. Su valor también aparece en el registro de actividad de una persona sin que sea necesario profundizar en la actividad.
 
 Se crea un nuevo tipo de actividad personalizada como borrador. Apruebe el tipo antes de agregar registros de actividad de ese tipo. Las actualizaciones se aplican a la versión de borrador y deben aprobarse antes de que aparezcan en la versión activa. Una vez aprobado y en uso un tipo de actividad personalizada, no se pueden cambiar los campos anteriores.
 
@@ -668,7 +668,15 @@ Utilice objetos personalizados para registros relacionados con personas que pued
 
 El miembro de entrada es una matriz de objetos de actividad. Puede enviar un máximo de 300 registros de actividad a la vez.
 
-Se requieren los miembros `leadId`, `activityDate`, `activityTypeId`, `primaryAttributeValue` y atributos. La matriz de atributos debe contener el atributo no principal. Especifíquelo con name (nombre de campo) o apiName (nombre de API) y value para el valor que desea establecer.
+Cada actividad de entrada requiere los siguientes campos:
+
+* `leadId`
+* `activityDate`
+* `activityTypeId`
+* `primaryAttributeValue`
+* `attributes`
+
+Para establecer un atributo secundario, inclúyalo en la matriz `attributes` con `apiName` (nombre de API del atributo) y `value`. Use `apiName`, no el nombre para mostrar ni un campo `name`.
 
 ```http
 POST /rest/v1/activities/external.json
