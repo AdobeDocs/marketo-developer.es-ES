@@ -12,18 +12,16 @@ role_v2:
 topic_v2:
   - id: e1e0219c-f879-479f-8427-888ed2a6e9c2
     internal-label: Insights
-source-git-commit: 3e6d310c5aec1a3435424fb122b71d825db5af0e
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
-source-wordcount: 1347
-ht-degree: 4%
-
+source-wordcount: '1506'
+ht-degree: 3%
 ---
-
 # Flujos de datos
 
 >[!NOTE]
 >
->La información actual sobre los flujos de datos ahora se encuentra en [Usando flujos de datos](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams#).
+>Para ver las instrucciones de configuración actuales de Adobe I/O Events, consulte [Uso de flujos de datos](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams). La configuración de envío directo que aparece más adelante en esta página es independiente del registro de Adobe I/O Events.
 >
 
 Los flujos de datos ofrecen grandes volúmenes de datos de Marketo Engage a sistemas externos en tiempo casi real. Utilice datos transmitidos para apoyar decisiones oportunas, campañas segmentadas, procesos de marketing externo y auditorías.
@@ -34,7 +32,13 @@ Los flujos de datos ofrecen estas ventajas:
 - Reduzca las alertas de límite de API.
 - Ofrezca datos sin ejecutar exportaciones masivas.
 
-Hay flujos de datos disponibles para quienes hayan adquirido un [paquete de nivel de rendimiento de Marketo Engage](https://nation.marketo.com/t5/product-documents/marketo-engage-performance-tiers/ta-p/328835).
+Para Adobe I/O Events, los [requisitos previos del flujo de Marketo](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-data-streams-setting-up-ga-stream) requieren una suscripción de Marketo Engage habilitada para IMS con un paquete de nivel de rendimiento o Ultimate. También se necesita una cuenta de desarrollador o administrador del sistema en Adobe Experience Cloud. Póngase en contacto con su representante de Adobe para confirmar la idoneidad y solicitar la habilitación.
+
+## Introducción a Adobe I/O Events
+
+Para registrarse para eventos de actividades de clientes potenciales en Adobe Developer Console, siga [Configurar flujo de datos de actividades de clientes potenciales de Marketo](https://developer.adobe.com/events/docs/guides/using/marketo/marketo-lead-activity-data-stream-setup).
+
+Para conocer los requisitos de extremo, consulte [webhooks de Adobe I/O Events](https://developer.adobe.com/events/docs/guides/). La configuración de envío directo que se muestra más adelante en esta página no es el procedimiento de instalación para Adobe I/O Events.
 
 ## Resumen del flujo de datos de actividad de clientes potenciales
 
@@ -44,10 +48,10 @@ Puede suscribirse a más de 144 tipos de actividades.
 
 El flujo puede incluir lo siguiente:
 
-1. Cambios en todos los campos de posibles clientes y en los posibles clientes recién creados.
-1. Todos los tipos de actividades de posibles clientes documentados.
-1. Posibles clientes eliminados.
-1. Todos los objetos personalizados de posibles clientes, cuando se solicite. No se pueden seleccionar objetos personalizados individuales.
+- Cambios en todos los campos de posibles clientes y en los posibles clientes recién creados.
+- Todos los tipos de actividades de posibles clientes documentados.
+- Posibles clientes eliminados.
+- Todos los objetos personalizados de posibles clientes, cuando se solicite. No se pueden seleccionar objetos personalizados individuales.
 
 Los casos de uso comunes incluyen:
 
@@ -187,9 +191,11 @@ Ejemplo de evento de notificación:
 
 Las secciones siguientes describen la configuración necesaria para recibir datos de cada flujo. Cada flujo requiere la configuración del punto de conexión y el código de integración.
 
-### Flujo de datos de actividad de clientes potenciales
+### Entrega directa del flujo de datos de actividad de clientes potenciales
 
-Flujo de actividad de posibles clientes envía eventos de actividad de posibles clientes suscritos con estas características de servicio:
+En esta sección se describe la integración de entrega directa más antigua, en la que Adobe configura la entrega al extremo REST. Para los registros de Adobe I/O Events, usa [Introducción a Adobe I/O Events](#get-started-with-adobe-io-events) en su lugar. Las características del servicio y las opciones de autenticación siguientes describen la entrega directa, no Adobe I/O Events.
+
+La entrega directa envía eventos de actividad de posibles clientes suscritos con estas características de servicio:
 
 - De forma predeterminada, los datos se insertan cada dos segundos.
 - Cada suscripción utiliza lotes de 100 a 500 registros.
@@ -198,7 +204,7 @@ Flujo de actividad de posibles clientes envía eventos de actividad de posibles 
 
 Para implementar el flujo de datos de actividad de clientes potenciales:
 
-1. Exponga un extremo HTTP que pueda recibir solicitudes POST con un cuerpo JSON desde la red pública de Internet. El flujo de datos push de actividad envía solicitudes a:
+1. Exponga un extremo HTTP que pueda recibir solicitudes POST con un cuerpo JSON desde la red pública de Internet.
 1. Proporcione a Adobe lo siguiente:
    1. Marketo Munchkin ID para su suscripción
    1. La URL del punto de conexión en el paso 1

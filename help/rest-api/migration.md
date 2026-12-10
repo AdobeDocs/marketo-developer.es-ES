@@ -14,16 +14,16 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 5620f050ba834be3f6648650b5cc7d781ea394bf
+source-git-commit: 1a6d5aff62b04dfa1d720d19babd534d327875e7
 workflow-type: tm+mt
 source-wordcount: '311'
 ht-degree: 0%
 ---
 # Obtener actualizaciones de API de clientes potenciales
 
-A partir del 30 de septiembre de 2026, las llamadas a los extremos [Obtener actividades de posibles clientes](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) u [Obtener cambios de posibles clientes](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) que incluyan el parámetro `listId` generarán un error si las listas de destino contienen 10 000 posibles clientes o más. Los extremos devolverán un código de error 1003 que indica que la lista estática de destino tiene demasiados registros.
+A partir del 15-03-2027, las llamadas a los extremos [Obtener actividades de posibles clientes](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadActivitiesUsingGET) u [Obtener cambios de posibles clientes](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadChangesUsingGET) que incluyan el parámetro `listId` producirán un error si las listas de destino contienen 10 000 posibles clientes o más. Los extremos devolverán un código de error 1003 que indica que la lista estática de destino tiene demasiados registros.
 
-Una o más llamadas recientes a la API se verán afectadas por este cambio. Para evitar interrupciones en el servicio, es posible que tenga que actualizar la integración de sus aplicaciones con Marketo antes del 30 de septiembre de 2026.
+Una o más llamadas recientes a la API se verán afectadas por este cambio. Para evitar interrupciones en el servicio, es posible que tenga que actualizar la forma en que sus aplicaciones se integran con Marketo para el 15 de marzo de 2027.
 
 Estas consultas suelen crear búsquedas sin resultados potenciales o con tiempo de espera antes de encontrar los resultados. Limitar el tamaño establecido mejora la respuesta a las consultas y ayuda a que las búsquedas se completen de forma oportuna.
 
@@ -38,7 +38,7 @@ Comparta este documento con las personas o el equipo responsable de sus integrac
 Según el caso de uso, utilice una de estas opciones de migración:
 
 * Limite las listas estáticas utilizadas para la extracción de actividades a 10 000 miembros. Divida las listas existentes en listas más pequeñas para seguir encuestando las mismas audiencias para las actividades.
-* Extraer actividades o cambios en el valor de los datos utilizando Extracción de actividades en lote o flujos de datos. Únase a los resultados de la suscripción a la lista estática con [getLeadByListId](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadsByListIdUsingGET_1) o [Extracción masiva de posibles clientes](https://experienceleague.adobe.com/es/docs/marketo-developer/marketo/rest/bulk-extract/bulk-lead-extract).
+* Extraer actividades o cambios en el valor de los datos utilizando Extracción de actividades en lote o flujos de datos. Únase a los resultados de la suscripción a la lista estática con [getLeadByListId](https://developer.adobe.com/marketo-apis/api/mapi#operation/getLeadsByListIdUsingGET_1) o [Extracción masiva de posibles clientes](https://experienceleague.adobe.com/en/docs/marketo-developer/marketo/rest/bulk-extract/bulk-lead-extract).
 
 ## ¿Qué Pasará Si No Hago Nada?
 
