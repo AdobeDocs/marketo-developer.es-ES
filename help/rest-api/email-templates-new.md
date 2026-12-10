@@ -15,10 +15,10 @@ subfeature_v2:
 role_v2:
   - id: c66ffd68-0f65-42bb-aa23-b4020f12e0bd
     internal-label: Admin
-source-git-commit: 653aace6d3cef4cb20c1e395a52bc85a03d2ee12
+source-git-commit: 741b289cb5f7ee7fb3d3fe73730b56b86cd0d955
 workflow-type: tm+mt
-source-wordcount: '1390'
-ht-degree: 8%
+source-wordcount: '1435'
+ht-degree: 7%
 ---
 # Plantillas de correo electrónico
 
@@ -26,7 +26,19 @@ Las plantillas de correo electrónico definen la estructura y el diseño reutili
 
 Consulte la [referencia de extremo de plantilla de correo electrónico](https://developer.adobe.com/marketo-apis/api/asset#tag/Email-Templates-(New)) para ver el esquema de API completo.
 
-Las plantillas de correo electrónico creadas con el nuevo diseñador de correo electrónico pueden aparecer en las respuestas de extremo de plantillas de correo electrónico de la versión 1, como [Obtener plantillas de correo electrónico](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Algunos campos pueden ser nulos o estar incompletos. Para obtener información detallada del recurso, utilice los puntos finales de este artículo. Para enumerar las plantillas de correo electrónico, use el [extremo de filtro](#filter) (`GET /rest/asset/v2/emailtemplate/filter`).
+Las plantillas de correo electrónico creadas con el nuevo diseñador de correo electrónico aparecen en las respuestas de extremo de plantillas de correo electrónico de la versión 1, como [Obtener plantillas de correo electrónico](https://developer.adobe.com/marketo-apis/api/asset#operation/getEmailTemplatesUsingGET) (`GET /rest/asset/v1/emailTemplates.json`). Algunos campos son nulos o están incompletos. Para obtener información detallada del recurso, utilice los puntos finales de este artículo. Para enumerar las plantillas de correo electrónico, use el [extremo de filtro](#filter) (`GET /rest/asset/v2/emailtemplate/filter`).
+
+Su recurso `id` (por ejemplo, `699d693f27db741b95231274`) identifica las plantillas de correo electrónico. Utilice este ID en la ruta y en los campos siguientes:
+
+* `contentId`
+* `assetId`
+* `assetIds`
+
+Se devuelve el Marketo ID de la plantilla en `externalId`.
+
+## Encabezados de solicitud
+
+Para autenticar solicitudes, envíe un token de acceso en el encabezado `Authorization`. Consulte [Autenticación](authentication.md) para obtener más información. Las solicitudes también requieren el encabezado `x-app-type`, establecido en `marketo`:
 
 Las plantillas de correo electrónico se identifican por su recurso `id` (por ejemplo, `699d693f27db741b95231274`). Utilice este ID en la ruta y en los campos siguientes:
 
