@@ -219,4 +219,4 @@ Notificar eventos no coincidentes y el límite de respuesta; los envíos y las r
 
 Los campos actuales y los recuentos de listas inteligentes no establecen el estado anterior. Utilice las actividades retenidas para el historial. Los eventos de lista estática no establecen el historial de pertenencia a listas inteligentes y los eventos que faltan no prueban que no se haya producido nunca una interacción.
 
-Para obtener información sobre cómo se administran los datos con [!DNL Marketo] IA y el servidor MCP [!DNL Marketo Engage], consulte [Información de datos](https://experienceleague.adobe.com/en/docs/marketo/using/product-docs/marketo-ai/data-information).
+Para obtener información sobre cómo se administran los datos con [!DNL Marketo] IA y el servidor MCP [!DNL Marketo Engage], consulte [Información de datos](https://experienceleague.adobe.com/es/docs/marketo/using/product-docs/marketo-ai/data-information).
